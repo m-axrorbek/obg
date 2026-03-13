@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oshxona Buyurtma Operator</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <div class="brand">
+          <div class="logo">OB</div>
+          <div>
+            <h1>Oshxona Buyurtma Operator</h1>
+            <p>Ovozdan JSON buyurtma: tez, tartibli, oshxonaga tayyor</p>
+          </div>
+        </div>
+        <div class="status">
+          <span id="micState" class="pill">Mic: kutyapti</span>
+          <span id="apiState" class="pill">API: tayyor</span>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card recorder">
+          <h2>Ovozdan matn</h2>
+          <div class="controls">
+            <button id="startBtn" class="btn primary">Boshlash</button>
+            <button id="stopBtn" class="btn">To'xtatish</button>
+            <button id="clearBtn" class="btn ghost">Tozalash</button>
+          </div>
+          <div class="wave">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+          </div>
+          <label class="label">Real-time matn</label>
+          <textarea id="liveText" placeholder="Ofitsant gapiradi..." rows="6"></textarea>
+          <div class="hint">Til: uz-UZ. Agar browserda SpeechRecognition yo'q bo'lsa, matnni qo'lda kiriting.</div>
+          <div class="submit">
+            <button id="sendBtn" class="btn primary wide">JSONga aylantirish</button>
+          </div>
+        </section>
+
+        <section class="card result">
+          <h2>JSON Natija</h2>
+          <pre id="jsonOutput" class="json">{}</pre>
+          <div class="actions">
+            <button id="copyBtn" class="btn">Nusxa olish</button>
+          </div>
+        </section>
+
+        <section class="card history">
+          <div class="history-head">
+            <h2>So'nggi buyurtmalar</h2>
+            <button id="clearOrdersBtn" class="btn ghost">Buyurtmalarni tozalash</button>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
