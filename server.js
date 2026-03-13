@@ -155,8 +155,8 @@ JSON STRUCTURE
   ]
 }`
 
-const apiKey = process.env.GEMINI_API_KEY || 'AIzaSyD25LCix1-0AEk9ZSr0yPYwtjxQ4sZIMgE'
-const ai = new GoogleGenAI({ apiKey })
+const apiKey = process.env.GEMINI_API_KEY
+const ai = apiKey ? new GoogleGenAI({ apiKey }) : null
 
 function nowTimeHHMM() {
   const d = new Date()
@@ -188,6 +188,10 @@ app.post('/api/parse', async (req, res) => {
     const text = String(req.body?.text || '').trim()
     if (!text) {
       return res.status(400).json({ error: 'text is required' })
+    }
+
+    if (!ai) {
+      return res.status(500).json({ error: 'GEMINI_API_KEY is not set' })
     }
 
     const response = await ai.models.generateContent({
